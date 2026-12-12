@@ -5,7 +5,7 @@
   counted. E.g. a difference from a `tests/*.Rout.save` file, which
   `R CMD check` reports as a NOTE after the differing lines, used to be
   missed. A result word inside the output of a step is no longer counted
-  as a result (@billdenney).
+  as a result (#255, @billdenney).
 
 * R warnings emitted while installing a package are now reported as check
   warnings. Repeated warnings from installation load tests are deduplicated
