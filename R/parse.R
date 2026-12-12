@@ -38,12 +38,12 @@ new_rcmdcheck <- function(
 
       rversion = parse_rversion(entries),
       platform = parse_platform(entries),
-      errors = notdone(grep("ERROR\n", entries, value = TRUE)),
+      errors = notdone(grep_result(entries, "ERROR")),
       warnings = c(
-        notdone(grep("WARNING\n", entries, value = TRUE)),
+        notdone(grep_result(entries, "WARNING")),
         install_warnings
       ),
-      notes = notdone(grep("NOTE\n", entries, value = TRUE)),
+      notes = notdone(grep_result(entries, "NOTE")),
 
       description = description$str(normalize = FALSE),
       package = description$get("Package")[[1]],
@@ -66,6 +66,15 @@ new_rcmdcheck <- function(
   }
 
   res
+}
+
+# The result of a check step follows the `...` of its heading
+# (`checking foo ... NOTE`), or, if the step printed output first, it is on
+# a line of its own (` NOTE`), possibly after a timing (`[1s/2s]`). It may
+# be the last line of the entry, without a trailing newline.
+grep_result <- function(entries, result) {
+  pattern <- paste0("(\\.\\.\\.|\n) *(\\[[^]\n]*\\] *)?", result, "(\n|$)")
+  grep(pattern, entries, value = TRUE)
 }
 
 parse_rversion <- function(entries) {
