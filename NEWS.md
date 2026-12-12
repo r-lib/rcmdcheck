@@ -1,6 +1,12 @@
 
 # rcmdcheck (development version)
 
+* An error, warning or note on the last line of a check step is now
+  counted. E.g. a difference from a `tests/*.Rout.save` file, which
+  `R CMD check` reports as a NOTE after the differing lines, used to be
+  missed. A result word inside the output of a step is no longer counted
+  as a result (#255, @billdenney).
+
 * R warnings emitted while installing a package are now reported as check
   warnings. Repeated warnings from installation load tests are deduplicated
   (#167).

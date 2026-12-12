@@ -1,0 +1,54 @@
+* using log directory 'C:/Temp/routsave.Rcheck'
+* using R version 4.6.1 (2026-06-24 ucrt)
+* using platform: x86_64-w64-mingw32
+* R was compiled by
+    gcc.exe (GCC) 14.3.0
+    GNU Fortran (GCC) 14.3.0
+* running under: Windows 11 x64 (build 26300)
+* using session charset: UTF-8
+* current time: 2026-12-12 23:20:07 UTC
+* using option '--no-manual'
+* checking for file 'routsave/DESCRIPTION' ... OK
+* this is package 'routsave' version '0.0.1'
+* package encoding: UTF-8
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for executable files ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking whether package 'routsave' can be installed ... OK
+* checking installed package size ... OK
+* checking package directory ... OK
+* checking DESCRIPTION meta-information ... OK
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking whether the package can be loaded ... OK
+* checking whether the package can be loaded with stated dependencies ... OK
+* checking whether the package can be unloaded cleanly ... OK
+* checking whether the namespace can be loaded with stated dependencies ... OK
+* checking whether the namespace can be unloaded cleanly ... OK
+* checking loading without being on the library search path ... OK
+* checking examples ... NONE
+* checking for unstated dependencies in 'tests' ... OK
+* checking tests ...
+  Running 'diff.R'
+  Comparing 'diff.Rout' to 'diff.Rout.save' ...
+1,2d0
+< 
+< 
+4c2
+< checked
+---
+> chekced
+ NOTE
+* DONE
+
+Status: 1 NOTE
+See
+  'C:/Temp/routsave.Rcheck/00check.log'
+for details.
+

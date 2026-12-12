@@ -68,6 +68,38 @@ test_that("test failure, ERROR in new line", {
   expect_equal(length(check$notes), 3)
 })
 
+test_that("result on the last line of a step", {
+  skip_on_cran()
+  # `R CMD check` output where a difference from tests/diff.Rout.save ends
+  # the 'checking tests' step with " NOTE" and nothing after it
+  outfile <- "fixtures/rout-save-note.txt"
+  check <- parse_check(test_path(outfile))
+  expect_equal(length(check$errors), 0)
+  expect_equal(length(check$warnings), 0)
+  expect_equal(length(check$notes), 1)
+  expect_match(check$notes, "Comparing 'diff.Rout' to 'diff.Rout.save'")
+})
+
+test_that("result words in the output of a step are not results", {
+  check <- parse_check(
+    text = c(
+      "* this is package 'foo' version '1.0.0'",
+      "* checking a ... OK",
+      "  see NOTE",
+      "  and more",
+      "* checking b ... [1s/2s] WARNING",
+      "* checking c ...",
+      "  output",
+      " [3s/4s] ERROR",
+      "* DONE",
+      "Status: 1 ERROR, 1 WARNING"
+    )
+  )
+  expect_equal(check$errors, "checking c ...\n  output\n [3s/4s] ERROR")
+  expect_equal(check$warnings, "checking b ... [1s/2s] WARNING")
+  expect_equal(check$notes, character())
+})
+
 # data frame coercion -----------------------------------------------------
 
 test_that("can coerce to data frame", {
