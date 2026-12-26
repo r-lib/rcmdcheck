@@ -103,10 +103,14 @@ block_callback <- function(
       state <<- "tests"
       test_running <<- FALSE
       style(pale = c(symbol$line, symbol$line, " ", no(x), "      "))
+    } else if (grepl("^\\* R was compiled by\\s*$", x)) {
+      state <<- "compiled_by"
+      style(pale = c(symbol$line, "  ", no(x)))
     } else if (grepl("^\\* DONE\\s*$", x)) {
       state <<- "OK"
       NA_character_
     } else {
+      state <<- "OK"
       style(pale = c(symbol$line, "  ", no(x)))
     }
   }
@@ -211,7 +215,11 @@ block_callback <- function(
   }
 
   do_continuation <- function(x) {
-    paste0("   ", x)
+    if (state == "compiled_by") {
+      style(pale = paste0("   ", x))
+    } else {
+      paste0("   ", x)
+    }
   }
 
   function(x) {

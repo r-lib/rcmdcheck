@@ -251,3 +251,41 @@ test_that("multiple tests", {
   out <- capture.output(replay(lines))
   expect_snapshot(out)
 })
+
+test_that("R was compiled by continuation lines are styled pale", {
+  withr::local_options(
+    rcmdcheck.num_colors = 8,
+    rcmdcheck.timestamp_limit = 1000
+  )
+  withr::local_envvar(RCMDCHECK_NUM_COLORS = NA_character_)
+
+  cb <- block_callback()
+  txt <- c(
+    "* using platform: x86_64-pc-linux-gnu",
+    "* R was compiled by",
+    "    gcc (GCC) 12.2.0",
+    "    GNU Fortran (GCC) 12.2.0",
+    "* running under: Ubuntu 22.04.3 LTS",
+    "* checking package dependencies ... NOTE",
+    "Package suggested but not available for checking: 'elmNN'"
+  )
+  out <- capture.output(
+    for (line in txt) {
+      cb(paste0(line, "\n"))
+    }
+  )
+
+  grey <- function(x) {
+    withr::with_options(list(cli.num_colors = 8), cli::col_grey(x))
+  }
+  gcc_line <- grep("gcc \\(GCC\\)", out, value = TRUE)
+  gfortran_line <- grep("GNU Fortran", out, value = TRUE)
+  note_cont_line <- grep("Package suggested", out, value = TRUE)
+
+  expect_equal(gcc_line, paste0("\r  \r", grey("       gcc (GCC) 12.2.0")))
+  expect_equal(
+    gfortran_line,
+    paste0("\r  \r", grey("       GNU Fortran (GCC) 12.2.0"))
+  )
+  expect_false(grepl("\033\\[", note_cont_line))
+})
